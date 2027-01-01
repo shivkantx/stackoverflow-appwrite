@@ -1,15 +1,18 @@
 "use client";
-import React, { Suspense } from "react";
+import React from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useAuthStore } from "@/store/Auth";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 function RegisterForm() {
   const { login, createAccount } = useAuthStore();
-  const router = useRouter(); const params = useSearchParams();
-  const next = params.get("next");
-  const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/questions";
+  const router = useRouter();
+  const [safeNext, setSafeNext] = React.useState("/questions");
+  React.useEffect(() => {
+    const next = new URLSearchParams(window.location.search).get("next");
+    if (next && next.startsWith("/") && !next.startsWith("//")) setSafeNext(next);
+  }, []);
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState("");
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -56,4 +59,4 @@ function RegisterForm() {
     </div>
   );
 }
-export default function Register() { return <Suspense fallback={null}><RegisterForm /></Suspense>; }
+export default function Register() { return <RegisterForm />; }
