@@ -32,7 +32,7 @@ export default function AskQuestionPage() {
       const q = await databases.createDocument(db, questionCollection, ID.unique(), {
         title: title.trim(), content,
         tags: tags.split(",").map(t => t.trim().toLowerCase()).filter(Boolean),
-        authorId: user.$id, createdAt: new Date().toISOString(),
+        authorId: user.$id,
       });
       const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
       router.push(`/questions/${q.$id}/${slug}`);
