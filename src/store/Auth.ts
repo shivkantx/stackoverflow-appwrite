@@ -65,21 +65,27 @@ export const useAuthStore = create<IAuthStore>()(
 
           // 3. Update Zustand store with latest session data
           set({ session, user, jwt });
-        } catch (error) {
+        } catch (error: any) {
           console.log("❌ verifySession failed:", error);
-          // If the session is invalid, clear state
-          set({ session: null, user: null, jwt: null });
+          // Only clear on a definitive auth rejection. Network / paused-backend
+          // errors keep the persisted session so the UI does not flicker logged-out.
+          if (error?.code === 401) set({ session: null, user: null, jwt: null });
         }
       },
 
       // 🔸 Login flow
       async login(email, password) {
         try {
-          // 1. Create an Appwrite session with email & password
-          const session = await account.createEmailPasswordSession(
-            email,
-            password
-          );
+          // 1. Create an Appwrite session; clear a stale existing session first if needed
+          let session;
+          try {
+            session = await account.createEmailPasswordSession(email, password);
+          } catch (e: any) {
+            if (e?.type === "user_session_already_exists" || /session.*already/i.test(e?.message || "")) {
+              await account.deleteSessions().catch(() => {});
+              session = await account.createEmailPasswordSession(email, password);
+            } else throw e;
+          }
 
           // 2. Fetch user info and JWT simultaneously
           const [user, { jwt }] = await Promise.all([
@@ -130,12 +136,15 @@ export const useAuthStore = create<IAuthStore>()(
           set({ session: null, jwt: null, user: null });
         } catch (error) {
           console.log("❌ logout error:", error);
+        } finally {
+          // Always clear local auth UI, even if backend is unreachable/paused.
+          set({ session: null, jwt: null, user: null });
         }
       },
     })),
     {
-      // Unique name for localStorage key
       name: "auth",
+      partialize: (state) => ({ session: state.session, jwt: state.jwt, user: state.user }),
 
       // Hook that runs when store is rehydrated from storage (e.g., on page reload)
       onRehydrateStorage() {

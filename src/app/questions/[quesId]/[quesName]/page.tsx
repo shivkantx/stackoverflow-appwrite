@@ -19,19 +19,17 @@ import Answers from "@/components/Answers";
 import Comments from "@/components/Comments";
 import DeleteQuestion from "./DeleteQuestion";
 import EditQuestion from "./EditQuestion";
-import Particles from "@/components/magicui/particles";
-import ShimmerButton from "@/components/magicui/shimmer-button";
 import convertDateToRelativeTime from "@/utils/relativeTime";
 import slugify from "@/utils/slugify";
-import { TracingBeam } from "@/components/ui/tracing-beam";
 
 const Page = async (props: {
   params: Promise<{ quesId: string; quesName: string }>;
 }) => {
   const { quesId } = await props.params;
 
-  // Fetch question, votes, answers, comments
-  const [question, answers, upvotes, downvotes, comments] = await Promise.all([
+  let question: any, answers: any, upvotes: any, downvotes: any, comments: any;
+  try {
+  [question, answers, upvotes, downvotes, comments] = await Promise.all([
     databases.getDocument(db, questionCollection, quesId),
     databases.listDocuments(db, answerCollection, [
       Query.orderDesc("$createdAt"),
@@ -55,7 +53,14 @@ const Page = async (props: {
       Query.orderDesc("$createdAt"),
     ]),
   ]);
-
+  } catch {
+    return (
+      <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center justify-center px-4 pt-24 text-center">
+        <h1 className="text-2xl font-bold">Question temporarily unavailable</h1>
+        <p className="mt-2 text-neutral-400">We couldn&apos;t load this question right now. Please check back shortly.</p>
+        <Link href="/questions" className="mt-6 rounded-full bg-orange-500 px-5 py-2.5 font-semibold text-white">Browse questions</Link>
+      </main>);
+  }
   // Safely fetch author
   let author: any;
   try {
@@ -166,17 +171,8 @@ const Page = async (props: {
   ]);
 
   return (
-    <TracingBeam className="px-4 overflow-x-hidden">
-      <Particles
-        className="fixed inset-0 h-full w-full"
-        quantity={500}
-        ease={100}
-        color="#ffffff"
-        refresh
-      />
-
-      {/* Container: responsive */}
-      <div className="relative w-full md:max-w-3xl lg:max-w-5xl md:mx-auto pb-20 pt-36">
+    <main className="w-full overflow-x-clip px-4">
+      <div className="relative mx-auto w-full max-w-5xl pb-20 pt-24 sm:pt-28">
         {/* Header */}
         <div className="flex flex-col md:flex-row items-start justify-between mb-4">
           <div className="w-full md:w-auto">
@@ -192,13 +188,7 @@ const Page = async (props: {
             </div>
           </div>
           <div className="mt-4 md:mt-0 flex-shrink-0">
-            <Link href="/questions/ask">
-              <ShimmerButton className="shadow-2xl">
-                <span className="whitespace-pre-wrap text-center text-sm font-medium lg:text-lg text-white">
-                  Ask a question
-                </span>
-              </ShimmerButton>
-            </Link>
+            <Link href="/questions/ask" className="shrink-0 rounded-full bg-gradient-to-r from-orange-500 to-pink-600 px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90">Ask a question</Link>
           </div>
         </div>
 
@@ -227,7 +217,7 @@ const Page = async (props: {
           </div>
 
           {/* Right: Question card */}
-          <div className="flex-1 w-full">
+          <div className="min-w-0 flex-1 w-full">
             <div className="rounded-xl shadow-md p-4 md:p-6">
               <MarkdownPreview
                 className="break-words"
@@ -296,7 +286,7 @@ const Page = async (props: {
 
         <Answers answers={answers} questionId={question.$id} />
       </div>
-    </TracingBeam>
+    </main>
   );
 };
 

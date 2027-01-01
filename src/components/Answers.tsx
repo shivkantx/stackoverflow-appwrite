@@ -103,7 +103,7 @@ const Answers = ({
                             </button>
                         ) : null}
                     </div>
-                    <div className="w-full overflow-auto">
+                    <div className="min-w-0 w-full">
                         <MarkdownPreview className="rounded-xl p-4" source={answer.content} />
                         <div className="mt-4 flex items-center justify-end gap-1">
                             <picture>
@@ -136,13 +136,16 @@ const Answers = ({
                 </div>
             ))}
             <hr className="my-4 border-white/40" />
-            <form onSubmit={handleSubmit} className="space-y-2">
-                <h2 className="mb-4 text-xl">Your Answer</h2>
-                <RTE value={newAnswer} onChange={value => setNewAnswer(() => value || "")} />
-                <button className="shrink-0 rounded bg-orange-500 px-4 py-2 font-bold text-white hover:bg-orange-600">
-                    Post Your Answer
-                </button>
-            </form>
+            {user ? (
+            <form onSubmit={handleSubmit} className="space-y-3">
+                <h2 className="mb-2 text-xl font-bold">Your Answer</h2>
+                <div className="overflow-x-auto rounded-xl"><RTE value={newAnswer} onChange={value => setNewAnswer(() => value || "")} /></div>
+                <button className="shrink-0 rounded-full bg-orange-500 px-5 py-2.5 font-semibold text-white hover:bg-orange-600">Post Your Answer</button>
+            </form>) : (
+            <div className="rounded-3xl border border-dashed border-white/15 p-6 text-center">
+              <p className="font-semibold">Login to answer this question</p>
+              <Link href="/login" className="mt-4 inline-block rounded-full bg-orange-500 px-5 py-2.5 font-semibold text-white">Login</Link>
+            </div>)}
         </>
     );
 };

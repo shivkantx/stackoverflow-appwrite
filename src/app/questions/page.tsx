@@ -8,7 +8,6 @@ import {
 import { Query } from "node-appwrite";
 import React from "react";
 import Link from "next/link";
-import ShimmerButton from "@/components/magicui/shimmer-button";
 import QuestionCard from "@/components/QuestionCard";
 import { UserPrefs } from "@/store/Auth";
 import Pagination from "@/components/Pagination";
@@ -73,17 +72,11 @@ const Page = async (props: {
   );
 
   return (
-    <div className="flex flex-col items-center px-4 pb-20 pt-28">
+    <div className="flex w-full flex-col items-center overflow-x-clip px-4 pb-20 pt-24 sm:pt-28">
       {/* Header */}
-      <div className="mb-10 w-full max-w-5xl flex flex-col md:flex-row items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold">All Questions</h1>
-        <Link href="/questions/ask">
-          <ShimmerButton className="shadow-2xl px-4 py-2">
-            <span className="whitespace-pre-wrap text-center text-sm font-medium lg:text-lg text-white">
-              Ask a question
-            </span>
-          </ShimmerButton>
-        </Link>
+      <div className="mb-8 flex w-full max-w-5xl flex-row items-center justify-between gap-3">
+        <div><h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">All Questions</h1><p className="mt-1 text-sm text-neutral-400">Browse freely — login only to ask, answer or vote.</p></div>
+        <Link href="/questions/ask" className="shrink-0 rounded-full bg-gradient-to-r from-orange-500 to-pink-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 hover:opacity-90 sm:text-base">Ask a question</Link>
       </div>
 
       {/* Search */}
@@ -106,13 +99,19 @@ const Page = async (props: {
         {questions.documents.map((ques) => (
           <div
             key={ques.$id}
-            className="bg-white/5 dark:bg-gray-800 rounded-xl shadow-md p-6 hover:shadow-xl transition-shadow duration-200"
+            className="min-w-0 rounded-3xl border border-white/10 bg-zinc-950/70 p-4 shadow-md transition-colors hover:border-orange-500/30 sm:p-5"
           >
             <QuestionCard ques={ques} />
           </div>
         ))}
       </div>
 
+      {!backendDown && questions.documents.length === 0 && (
+        <div className="mb-6 w-full max-w-5xl rounded-3xl border border-dashed border-white/15 p-10 text-center">
+          <p className="text-lg font-semibold">No questions yet</p>
+          <p className="mt-1 text-sm text-neutral-400">Be the first to ask something.</p>
+          <Link href="/questions/ask" className="mt-5 inline-block rounded-full bg-orange-500 px-5 py-2.5 font-semibold text-white">Ask a question</Link>
+        </div>)}
       {/* Pagination */}
       <div className="w-full max-w-5xl">
         <Pagination total={questions.total} limit={25} />

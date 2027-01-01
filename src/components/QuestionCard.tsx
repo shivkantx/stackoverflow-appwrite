@@ -2,7 +2,6 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
-import { BorderBeam } from "./magicui/border-beam";
 import Link from "next/link";
 import { Models } from "appwrite";
 import slugify from "@/utils/slugify";
@@ -48,9 +47,8 @@ const QuestionCard = ({ ques, currentUser }: QuestionCardProps) => {
   return (
     <div
       ref={ref}
-      className="relative flex flex-col gap-4 overflow-hidden rounded-xl border border-white/20 bg-white/5 p-4 duration-200 hover:bg-white/10 sm:flex-row"
+      className="relative flex min-w-0 flex-col gap-4 overflow-hidden rounded-2xl p-1 sm:flex-row sm:p-2"
     >
-      <BorderBeam size={height} duration={12} delay={9} />
 
       <div className="relative shrink-0 text-sm sm:text-right">
         <p>{ques.totalVotes} votes</p>
@@ -62,7 +60,7 @@ const QuestionCard = ({ ques, currentUser }: QuestionCardProps) => {
           href={`/questions/${ques.$id}/${slugify(ques.title)}`}
           className="text-orange-500 duration-200 hover:text-orange-600"
         >
-          <h2 className="text-xl">{ques.title}</h2>
+          <h2 className="break-words text-lg font-semibold sm:text-xl">{ques.title}</h2>
         </Link>
 
         <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">

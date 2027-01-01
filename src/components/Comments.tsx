@@ -139,7 +139,8 @@ const Comments = ({
       )}
 
       <hr className="border-white/40 mt-2" />
-      <form onSubmit={handleSubmit} className="flex items-center gap-2 mt-2">
+      {!user ? <p className="mt-2 text-sm text-neutral-400"><Link href="/login" className="font-semibold text-orange-400 hover:underline">Login</Link> to comment.</p> : (
+      <form onSubmit={handleSubmit} className="flex flex-col gap-2 mt-2 sm:flex-row sm:items-center">
         <textarea
           className="w-full rounded-md border border-white/20 bg-white/10 p-2 text-white outline-none"
           rows={1}
@@ -153,7 +154,7 @@ const Comments = ({
         >
           Add Comment
         </button>
-      </form>
+      </form>)}
     </div>
   );
 };
