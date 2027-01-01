@@ -35,11 +35,14 @@ const Page = async (props: {
       ])
     );
 
-  const questions = await databases.listDocuments(
-    db,
-    questionCollection,
-    queries
-  );
+  let questions: { total: number; documents: any[] } = { total: 0, documents: [] };
+  let backendDown = false;
+  try {
+    questions = await databases.listDocuments(db, questionCollection, queries);
+  } catch (e) {
+    console.error("Failed to load questions (Appwrite unavailable):", e);
+    backendDown = true;
+  }
 
   questions.documents = await Promise.all(
     questions.documents.map(async (ques) => {
@@ -88,6 +91,11 @@ const Page = async (props: {
         <Search />
       </div>
 
+      {backendDown && (
+        <div className="mb-6 w-full max-w-5xl rounded-xl bg-yellow-500/10 p-4 text-yellow-300">
+          Questions are temporarily unavailable — the Appwrite backend is not responding. Please check back shortly.
+        </div>
+      )}
       {/* Total questions */}
       <div className="mb-6 w-full max-w-5xl text-gray-400 font-medium">
         {questions.total} question{questions.total !== 1 ? "s" : ""}

@@ -1,25 +1,12 @@
-import { NextResponse, NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 
-import getOrCreateDB from "./models/server/dbSetup";
-import getOrCreateStorage from "./models/server/storageSetup";
-
-// This function can be marked `async` if using `await` inside
-export async function middleware(request: NextRequest) {
-  // ⚠️ Only do this if your DB/storage initialization is very fast
-  // Initialize database and storage (run once ideally, not on every request)
-  await Promise.all([getOrCreateDB(), getOrCreateStorage()]);
-
+// DB/storage setup must NOT run per-request: it called Appwrite on every
+// page load and errored (403 general_resource_blocked) when the Appwrite
+// project was paused/blocked. Provisioning is a one-time setup step.
+export function middleware() {
   return NextResponse.next();
 }
 
 export const config = {
-  /* match all request paths except for the ones that start with:
-
-    - api
-    - _next/static
-    - _next/image
-    - favicon.ico
-
-  */
   matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
 };
