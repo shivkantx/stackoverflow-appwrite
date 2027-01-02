@@ -1,72 +1,80 @@
-# StackOverflow Clone with Appwrite
+# StackFlow — Stack Overflow Clone with Appwrite
 
-A modern, full-stack Q&A platform inspired by Stack Overflow, built with Next.js 15, Appwrite, and TypeScript. This application provides a seamless developer experience for asking questions, sharing knowledge, and building a community.
+A full-stack developer Q&A platform inspired by Stack Overflow, built with **Next.js 15**, **Appwrite**, and **TypeScript**: ask questions with markdown, answer and comment, vote, search, and build reputation.
+
+**Live:** https://stackoverflow-appwrite-three.vercel.app
 
 ## ✨ Features
 
-- 🔐 **User Authentication** - Secure sign-up and login with Appwrite Auth
-- ❓ **Ask Questions** - Post questions with rich text formatting
-- 💬 **Answer & Comment** - Engage with the community through answers and comments
-- ⬆️ **Voting System** - Upvote/downvote questions and answers
-- 🏷️ **Tags & Categories** - Organize questions with tags for easy discovery
-- 🔍 **Search & Filter** - Powerful search functionality to find relevant questions
-- 👤 **User Profiles** - View user activity, reputation, and contributions
-- 📊 **Reputation System** - Earn reputation points for helpful contributions
-- 🎨 **Modern UI/UX** - Clean, responsive design with Tailwind CSS
-- ⚡ **Real-time Updates** - Instant updates powered by Appwrite
+- 🔐 **Authentication** — email/password sign-up and login with Appwrite Auth, session-aware header with clear login/logout states
+- ❓ **Ask & edit questions** — markdown editor, tags, and image attachments
+- 💬 **Answers & comments** — threaded discussion on every question
+- ⬆️ **Voting** — upvote/downvote questions and answers (one vote per user, toggleable)
+- 🔍 **Search & pagination** — find questions by keyword, browse paged results
+- 👤 **User profiles** — activity, questions, answers and votes per user
+- 📊 **Reputation** — points earned from community votes
+- 📱 **Responsive dark UI** — Tailwind CSS 4, mobile-friendly header and layouts
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** Next.js 15 (App Router), React 19, TypeScript
-- **Backend:** Appwrite (BaaS)
-- **Styling:** Tailwind CSS
-- **Font:** Geist Font Family (optimized with next/font)
-- **Deployment:** Vercel (recommended)
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 15.5 (App Router), React 19, TypeScript |
+| Backend | Appwrite (Auth, Databases, Storage) via `appwrite` + `node-appwrite` |
+| Styling | Tailwind CSS 4, Radix UI, Framer Motion |
+| State | Zustand |
+| Deployment | Vercel |
 
-## 📋 Prerequisites
+## 🚀 Getting Started
 
-Before you begin, ensure you have the following installed:
+Prerequisites: Node.js 18+, and an [Appwrite](https://cloud.appwrite.io/) project with Auth enabled, a database with the collections this app expects (users, questions, answers, comments, votes), and a storage bucket for attachments.
 
-- Node.js 18.x or higher
-- npm, yarn, pnpm, or bun
-- An Appwrite account ([Sign up here](https://cloud.appwrite.io/))
+```bash
+git clone https://github.com/shivkantx/stackoverflow-appwrite.git
+cd stackoverflow-appwrite
+npm install
+cp .env.example .env.local   # then fill in your own values
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## 🔑 Environment Variables
+
+Names only — see [`.env.example`](.env.example). Never commit real values; the API key stays server-side (set it in Vercel for production).
+
+| Variable | Used for |
+|---|---|
+| `NEXT_PUBLIC_APPWRITE_HOST_URL` | Appwrite endpoint (e.g. the regional cloud endpoint) |
+| `NEXT_PUBLIC_APPWRITE_PROJECT_ID` | Appwrite project ID |
+| `APPWRITE_API_KEY` | Appwrite server API key (server only) |
+
+## 📜 Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the dev server (Turbopack) |
+| `npm run build` | Production build (Turbopack) |
+| `npm run start` | Run the production build |
+| `npm run lint` | Run ESLint |
 
 ## 📁 Project Structure
 
-```
-stackoverflow-appwrite/
-├── app/                    # Next.js app directory
-│   ├── (auth)/            # Authentication pages
-│   ├── (main)/            # Main application pages
-│   ├── api/               # API routes
-│   ├── layout.tsx         # Root layout
-│   └── page.tsx           # Home page
-├── components/            # Reusable React components
-├── lib/                   # Utility functions and configurations
-│   ├── appwrite.ts       # Appwrite client setup
-│   └── utils.ts          # Helper functions
-├── public/               # Static assets
-├── styles/               # Global styles
-└── types/                # TypeScript type definitions
+```text
+src/
+├── app/
+│   ├── (auth)/        # Login / register
+│   ├── api/           # Answer & vote route handlers
+│   ├── components/    # Header, footer, hero, latest questions
+│   ├── questions/     # List, search, ask, question detail
+│   └── users/         # Profiles
+├── components/        # Question/answer/comment UI, vote buttons, markdown editor
+├── lib/               # Appwrite client setup
+├── models/            # Appwrite collection helpers
+├── store/             # Zustand auth store
+└── utils/             # Shared helpers
 ```
 
-## 🎯 Key Features Explained
+## 👨‍💻 Author
 
-### Authentication Flow
-
-- Users can sign up with email/password or OAuth providers
-- Session management handled by Appwrite
-- Protected routes for authenticated users
-
-### Question & Answer System
-
-- Create questions with rich text editor
-- Add tags for better categorization
-- Accept answers to mark them as solutions
-- Vote on questions and answers
-
-### Reputation System
-
-- Earn points for helpful contributions
-- Upvotes on your questions/answers increase reputation
-- Accepted answers provide bonus points
+**Shiv Kant** — [@shivkantx](https://github.com/shivkantx)

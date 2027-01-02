@@ -105,6 +105,8 @@ const VoteButtons = ({
                         : "border-white/30"
                 )}
                 onClick={toggleUpvote}
+                aria-label="Upvote"
+                aria-pressed={votedDocument?.voteStatus === "upvoted"}
             >
                 <IconCaretUpFilled />
             </button>
@@ -117,6 +119,8 @@ const VoteButtons = ({
                         : "border-white/30"
                 )}
                 onClick={toggleDownvote}
+                aria-label="Downvote"
+                aria-pressed={votedDocument?.voteStatus === "downvoted"}
             >
                 <IconCaretDownFilled />
             </button>
